@@ -1,79 +1,77 @@
-/*1. Data Aggregation and Filtering*/
+-- 1. Data distribution
 
-/* A. Query: Analyze the distribution of thyroid function types and their corresponding risk levels.*/
-
-SELECT "Thyroid Function", Risk, COUNT(*) AS Number_of_Patients
-FROM Thyroid_Diff 
+-- Distribution of thyroid function types by risk level
+SELECT
+    "Thyroid Function",
+    Risk,
+    COUNT(*) AS number_of_patients
+FROM Thyroid_Diff
 GROUP BY "Thyroid Function", Risk
-ORDER BY Number_of_Patients DESC;
+ORDER BY number_of_patients DESC;
 
-/*B. Query: Filter the data to find patients with 'Clinical Hyperthyroidism'*/
-
+-- Patients with clinical hyperthyroidism
 SELECT *
-FROM Thyroid_Diff 
+FROM Thyroid_Diff
 WHERE "Thyroid Function" = 'Clinical Hyperthyroidism';
 
-/*2. Risk Factor Analysis
+-- 2. Risk factors and recurrence
 
- A. Query: Determine how smoking history impacts the risk level.*/
-
-SELECT Smoking, Risk, COUNT(*) AS Number_of_Patients
-FROM Thyroid_Diff 
+-- Patient counts by smoking history and risk level
+SELECT Smoking, Risk, COUNT(*) AS number_of_patients
+FROM Thyroid_Diff
 GROUP BY Smoking, Risk
-ORDER BY Number_of_Patients DESC;
+ORDER BY number_of_patients DESC;
 
-/*B. Query: Analyze the recurrence rates based on smoking history.*/
-
-SELECT Smoking, COUNT(*) AS Number_of_Patients, SUM(CASE WHEN Recurred = 'Yes' THEN 1 ELSE 0 END) AS Recurred
-FROM Thyroid_Diff 
+-- Recurrence counts by smoking history
+SELECT
+    Smoking,
+    COUNT(*) AS number_of_patients,
+    SUM(CASE WHEN Recurred = 'Yes' THEN 1 ELSE 0 END) AS recurrence_count
+FROM Thyroid_Diff
 GROUP BY Smoking;
 
-/*3. Predictive Modeling
+-- 3. Cohort exploration
 
-A. Query: Identify factors that predict the likelihood of recurrence.*/
-
+-- Characteristics of patients with recurrence
 SELECT Age, Gender, Smoking, "Thyroid Function", Risk, Response
-FROM Thyroid_Diff 
+FROM Thyroid_Diff
 WHERE Recurred = 'Yes';
 
-/*B. Query: Predict treatment response based on initial clinical data.*/
-
-SELECT Age, Gender, Smoking, "Thyroid Function", Risk, Pathology, Focality, Response
-FROM Thyroid_Diff 
+-- Characteristics of high-risk patients and their treatment response
+SELECT
+    Age,
+    Gender,
+    Smoking,
+    "Thyroid Function",
+    Risk,
+    Pathology,
+    Focality,
+    Response
+FROM Thyroid_Diff
 WHERE Risk = 'High';
 
-/*4. Stage and Risk Analysis
+-- 4. Stage and risk analysis
 
-A. Query: Assess the relationship between clinical stage and risk level.*/
-
-SELECT Stage, Risk, COUNT(*) AS Number_of_Patients
-FROM Thyroid_Diff 
+-- Patient counts by clinical stage and risk level
+SELECT Stage, Risk, COUNT(*) AS number_of_patients
+FROM Thyroid_Diff
 GROUP BY Stage, Risk;
 
-/*B. Query: Analyze how physical examination findings correlate with disease stage.*/
-
-SELECT Physical_Examination, Stage, COUNT(*) AS Number_of_Patients
-FROM Thyroid_Diff 
+-- Patient counts by physical examination finding and clinical stage
+SELECT Physical_Examination, Stage, COUNT(*) AS number_of_patients
+FROM Thyroid_Diff
 GROUP BY Physical_Examination, Stage;
 
+-- 5. Outcomes
 
-/*5. Outcome Assessment
-
-A. Query: Evaluate the effectiveness of different treatment responses.*/
-
-SELECT Response, COUNT(*) AS Number_of_Patients
-FROM Thyroid_Diff 
+-- Treatment responses among patients without recurrence
+SELECT Response, COUNT(*) AS number_of_patients
+FROM Thyroid_Diff
 WHERE Recurred = 'No'
 GROUP BY Response;
 
-/*B. Query: Track patient outcomes based on clinical and pathological data.*/
-
-SELECT Response, Pathology, COUNT(*) AS Number_of_Patients
-FROM Thyroid_Diff 
+-- Patient counts by treatment response and pathology
+SELECT Response, Pathology, COUNT(*) AS number_of_patients
+FROM Thyroid_Diff
 GROUP BY Response, Pathology
-ORDER BY Number_of_Patients DESC;
-
-
-
-
-
+ORDER BY number_of_patients DESC;

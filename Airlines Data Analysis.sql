@@ -1,44 +1,49 @@
--- Find Longest Flights:
-SELECT carrier, flight, distance 
-FROM flights 
-ORDER BY distance DESC 
+-- Longest flights
+SELECT carrier, flight, distance
+FROM flights
+ORDER BY distance DESC
 LIMIT 10;
 
--- Calculate Average Air Time by Airline
-SELECT carrier, AVG(air_time) AS AvgAirTime
+-- Average air time by airline
+SELECT carrier, AVG(air_time) AS avg_air_time
 FROM flights
-GROUP BY carrier 
-ORDER BY AvgAirTime DESC;
+GROUP BY carrier
+ORDER BY avg_air_time DESC;
 
--- Calculate Average Delay Time
-SELECT AVG(dep_delay) AS AvgDelay 
+-- Average departure delay
+SELECT AVG(dep_delay) AS avg_departure_delay
 FROM flights;
 
--- Calculate On-Time Percentage by Airline
-SELECT carrier, 
-       1 - (SUM(CASE WHEN dep_delay > 0 THEN 1 ELSE 0 END) / COUNT(*)) AS OntimePercentage
- FROM flights 
- GROUP BY carrier
- ORDER BY OnTimePercentage DESC;
- 
--- Analyze delays by day of the week
-SELECT day,AVG(dep_delay) AS AvgDelay 
+-- On-time departure percentage by airline.
+-- Flights with a missing departure delay are excluded from the denominator.
+SELECT
+    carrier,
+    100.0 * SUM(CASE WHEN dep_delay <= 0 THEN 1 ELSE 0 END)
+        / NULLIF(COUNT(dep_delay), 0) AS on_time_percentage
 FROM flights
-GROUP BY day 
+GROUP BY carrier
+ORDER BY on_time_percentage DESC;
+
+-- Average departure delay by day of the week
+SELECT day, AVG(dep_delay) AS avg_departure_delay
+FROM flights
+GROUP BY day
 ORDER BY day;
 
--- Calculate Average Delay Time and Scheduled Departure Time
-SELECT AVG(dep_delay) AS AvgDelay, AVG(sched_dep_time) AS AvgSchedTime
+-- Average departure delay and scheduled departure time
+SELECT
+    AVG(dep_delay) AS avg_departure_delay,
+    AVG(sched_dep_time) AS avg_scheduled_departure_time
 FROM flights;
 
--- Identify Busiest Hours of the Day
-SELECT hour, COUNT(*) AS FlightCount
-FROM flights 
+-- Busiest hours of the day
+SELECT hour, COUNT(*) AS flight_count
+FROM flights
 GROUP BY hour
-ORDER BY FlightCount DESC;
+ORDER BY flight_count DESC;
 
--- Analyze Delay by Origin Airport
-SELECT origin, AVG(dep_delay) AS AvgDelay
-FROM flights 
+-- Average departure delay by origin airport
+SELECT origin, AVG(dep_delay) AS avg_departure_delay
+FROM flights
 GROUP BY origin
-ORDER BY AvgDelay DESC;
+ORDER BY avg_departure_delay DESC;

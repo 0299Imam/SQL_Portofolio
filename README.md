@@ -1,85 +1,45 @@
 # SQL Data Analysis Portfolio
 
-Welcome to my SQL data analysis portfolio. This repository showcases my skills in SQL through two main projects: Airlines Data Analysis and Thyroid Case Analysis.
+A small portfolio of SQL analyses covering aviation operations and thyroid-cancer case data. The repository contains query scripts and a supporting thyroid analysis report.
 
 ## Projects
 
-### 1. Airlines Data Analysis
+### Airlines Data Analysis
 
-This project uses SQL to analyze flight data, providing insights into airline operations and performance.
+Explores flight distance, airtime, departure delays, on-time performance, and flight volume using a `flights` table.
 
-**Key Queries:**
-- Finding the longest flights
-- Calculating average air time by airline
-- Analyzing on-time performance
-- Examining delays by day of the week and hour
-- Identifying busiest hours and airports with most delays
+- Script: [`Airlines Data Analysis.sql`](Airlines%20Data%20Analysis.sql)
+- Main analyses: longest flights, average airtime by carrier, departure delays by weekday and origin, on-time percentage, and busiest hours.
 
-**Sample Query:**
-```sql
-SELECT carrier, 
-       1 - (SUM(CASE WHEN dep_delay > 0 THEN 1 ELSE 0 END) / COUNT(*)) AS OntimePercentage
-FROM flights 
-GROUP BY carrier
-ORDER BY OnTimePercentage DESC;
+### Thyroid Case Analysis
+
+Explores patient counts by thyroid function, risk, smoking history, recurrence, clinical stage, and treatment response using a `Thyroid_Diff` table.
+
+- Script: [`Thyroid Case Using SQL.sql`](Thyroid%20Case%20Using%20SQL.sql)
+- Supporting report: [`Analysis Thyroid using SQL.pdf`](Analysis%20Thyroid%20using%20SQL.pdf)
+
+## Repository contents
+
+```text
+.
+├── Airlines Data Analysis.sql
+├── Analysis Thyroid using SQL.pdf
+├── README.md
+└── Thyroid Case Using SQL.sql
 ```
 
-[View Full Project](https://github.com/0299Imam/SQL_Portofolio/blob/main/Airlines%20Data%20Analysis.sql)
+## Running the queries
 
-### 2. Thyroid Case Analysis
+The scripts expect tables named `flights` and `Thyroid_Diff`; the corresponding datasets and table definitions are not included in this repository. Load the datasets into a SQL database, adjust identifier quoting or syntax for your database engine if needed, then run the relevant script in a SQL client such as DBeaver.
 
-This project demonstrates the use of SQL for analyzing medical data, specifically thyroid cases.
+The thyroid script references patient-level fields. Use an appropriately authorized, de-identified dataset and follow applicable privacy requirements.
 
-**Key Analyses:**
-- Distribution of thyroid function types and risk levels
-- Impact of smoking on thyroid conditions
-- Recurrence rate analysis
-- Predictive modeling for treatment response
-- Stage and risk analysis
-- Outcome assessment based on treatment responses
-
-**Sample Query:**
-```sql
-SELECT "Thyroid Function", Risk, COUNT(*) AS Number_of_Patients
-FROM Thyroid_Diff 
-GROUP BY "Thyroid Function", Risk
-ORDER BY Number_of_Patients DESC;
-```
-
-[View Full Project](https://github.com/0299Imam/SQL_Portofolio/blob/main/Thyroid%20Case%20Using%20SQL.sql)
-
-## Skills Demonstrated
-
-- Complex SQL queries (JOIN, subqueries, aggregations)
-- Data filtering and sorting
-- Statistical analysis using SQL
-- Healthcare data analysis
-- Aviation data analysis
-- Data aggregation and summarization
-- Predictive analysis using SQL
-
-## Tools Used
+## Tools
 
 - SQL
-- Dbeaver
-
-## How to Use This Repository
-
-Each project folder contains:
-- SQL script files with all queries
-- A README explaining the project objectives and key findings
-- Any additional resources or datasets used (if applicable)
-
-To run these queries:
-1. Set up a SQL database with the appropriate schema
-2. Import the provided datasets (if available)
-3. Execute the SQL scripts in your preferred SQL environment
+- DBeaver
 
 ## Contact
 
-I'm open to discussing these projects or potential collaborations. Feel free to reach out:
-
-- Email: [imam0299@gmail.com]
-- LinkedIn: [https://www.linkedin.com/in/imamsantoso10/]
-
-Thank you for visiting my SQL portfolio!
+- Email: [imam0299@gmail.com](mailto:imam0299@gmail.com)
+- LinkedIn: [Imam Santoso](https://www.linkedin.com/in/imamsantoso10/)
